@@ -9,12 +9,8 @@ import SwiftUI
 
 ///This View switches the ManageView between the various scopes (Patients, Operators, Activities) using a ScopeSelectorView
 struct ManageSection: View {
-    @EnvironmentObject var patientsData: Patients
-    @EnvironmentObject var operatorsData: Operators
-    @EnvironmentObject var activitiesData: Activities
-    @EnvironmentObject var eventsData: Events
-    @EnvironmentObject var settings: Settings
-    
+   @EnvironmentObject var settings: Settings
+    @State var patientsData: Character
     @Binding var entitySelected: Int
     
     let vstackSpacing = dynamicHeight(20)
@@ -24,29 +20,21 @@ struct ManageSection: View {
             VStack(alignment: .leading, spacing: vstackSpacing) {
                 
                 EntitiesSegmentedControl(selection: $entitySelected)
-                
+                /*
                 switch settings.scope {
                 case .patients:
-                    ManageView(elements: patientsData)
+                    ManageView(elements: [patientsData])
                 case .operators:
                     ManageView(elements: operatorsData)
                 case .activities:
                     ManageView(elements: activitiesData)
-                }
+                }*/
             }
             .padding(.horizontal, vstackPaddingHorizontal)
                 .padding(.bottom, vstackPaddingBottom)
-//            .environment(\.geometry, CGSize(
-//                width: geometry.size.width,
-//                height: geometry.size.height)
-//            )
+
         .onChange(of: settings.haveDeletedSomething, perform: {_ in
-            if settings.haveDeletedSomething{
-                Task{
-                    try await eventsData.fetchData()
-                }
-                settings.haveDeletedSomething=false
-            }
+            
         })
     }
 }

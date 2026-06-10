@@ -8,63 +8,26 @@
 import SwiftUI
 import SwiftData
 
-struct ContentView: View {
+struct ContentView2: View {
     @Environment(\.modelContext) private var modelContext
     @Query private var items: [Item]
-
+    
+    let vstackSpacing = dynamicHeight(20)
+    let vstackPaddingHorizontal = dynamicWidth(16)
+    let vstackPaddingBottom = dynamicHeight(25)
+    
+    
     var body: some View {
-        NavigationSplitView {
-            List {
-                ForEach(items) { item in
-                    NavigationLink {
-                        
-                        Text("Item at \(item.name)")
-                    } label: {
-                        Button(action: deleteItem) {
-                            Label("Add Item", systemImage: "plus")
-                        }
-                    }
-                }
-                .onDelete(perform: deleteItems)
-            }
-            .navigationSplitViewColumnWidth(min: 180, ideal: 200)
-            .toolbar {
-                ToolbarItem {
-                    Button(action: addItem) {
-                        Label("Add Item", systemImage: "plus")
-                    }
-                }
-                ToolbarItem {
-                    Button(action: addItem) {
-                        Label("Delete Item", systemImage: "trash")
-                    }
-                }
-            }
-        } detail: {
-            Text("Select an item")
-        }
-    }
-
-    private func addItem() {
-        withAnimation {
-            let newItem = Item(name: "test", quantityNumerical: 0, quantityWeight: "1", itemDescription: "", link: "", type: .artefact, equippedBy: [], equipmentType: .armor)
-            modelContext.insert(newItem)
-        }
-    }
-
-    private func deleteItems(offsets: IndexSet) {
-        withAnimation {
-            for index in offsets {
-                modelContext.delete(items[index])
-            }
-        }
-    }
-    private func deleteItem() {
-        withAnimation {
+        VStack(alignment: .leading, spacing: vstackSpacing) {
+            
+            EntitiesSegmentedControl(selection: $entitySelected)
             
         }
-    }
-}
+        .padding(.horizontal, vstackPaddingHorizontal)
+        .padding(.bottom, vstackPaddingBottom)
+        
+        
+    }}
 
 #Preview {
     ContentView()

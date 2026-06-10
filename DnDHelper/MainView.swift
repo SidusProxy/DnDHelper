@@ -29,16 +29,8 @@ struct MainView: View {
     var body: some View {
         VStack(spacing: DynamicHeight.h20){
             
-            // MARK: HEADER SECTION
-            HeaderSection(calendarIsSelected: $calendarIsSelected)
-            
-            if !calendarIsSelected {
-                // MARK: MANAGE
                 ManageSection(entitySelected: $entitySelected)
-            } else {
-                // MARK: CALENDAR
-                CalendarSection(entitySelected: $entitySelected)
-            }
+            
             
         }
         .edgesIgnoringSafeArea(.top)

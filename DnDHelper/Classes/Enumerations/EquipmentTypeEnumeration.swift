@@ -5,6 +5,6 @@
 //  Created by Gianluca Annina on 09/06/26.
 //
 
-enum ItemTypeEnumeration {
-case consumable, equipment, artefact, story, project, book, weapon, utility, material
+enum EquipmentTypeEnumeration : String, Codable, Hashable{
+case vest,boots,head,ring,belt,gloves,shield,cloak,armor,eyes,extra,kit,bracelet
 }

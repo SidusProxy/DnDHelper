@@ -9,7 +9,6 @@ import SwiftUI
 
 ///A custom implementation of a stepper for the months and year.
 struct MonthStepperView: View {
-    @EnvironmentObject var settings: Settings
     
     ///Variable that indicates if you are in the datapicker of the Manage section
     var isDataPicker: Bool

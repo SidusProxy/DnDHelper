@@ -2,30 +2,15 @@
 //  Settings.swift
 //  Ludwig App
 //
-//  Created by Alessandro Alberti on 24/03/22.
 //
 
 import SwiftUI
+internal import Combine
 
 
 ///General App's settings like Alert, App's `State` and keyboard shortcuts.
 class Settings: ObservableObject {
-    
-    ///Network initialization
-    @Published var network = Network()
-    
-    ///An alert that will appear only on the ManageSection
-    ///
-    ///When nil no alert is shown
-    @Published var manageSectionAlert: Alert?
-    ///An alert that will appear only on the CalendarSection
-    ///
-    ///When nil no alert is shown
-    @Published var calendarSectionAlert: Alert?
-    
-    @Published var printMenu: PrintMenu?
 
-    
     /// When the ManageSection is editing
     ///
     /// The POV change (ScopeSelectorView)  should be restricted when this value is `true`.
@@ -45,10 +30,7 @@ class Settings: ObservableObject {
     
     ///Variable indicating the the selected POV
     @Published var scope: Scope = .patients
-    
-    
-    ///Variable containing the days of the week displayed
-    @Published var daysInWeek = getDatesFromWeek(month: Date(), weekOffset: 0)
+
     ///Is used to shift the current week, +1 or -1 will shift by 7 days
     @Published var weekOffset:Double = 0
     ///Day displayed on the calendar
@@ -100,28 +82,8 @@ class Settings: ObservableObject {
 
     
     init(){
-        manageSectionAlert = nil
-        calendarSectionAlert = nil
+      
     }
     
-}
-
-///A structure that holds the data to be displayed on the AlertView
-struct Alert{
-    ///The title that will be shown on the AlertView
-    var title: String = AlertTitle.attention.rawValue
-    ///The message that will be shown on the AlertView
-    var message: [String]
-    ///The function that will be executed when clicking on the continue button
-    var onConfirmation: () -> Void
-    
-    var onDelete: () -> Void
-    
-    var doesContinueExist:Bool?
-    
-    var isDestructiveAction:Bool
-    
-    var destroyAction:Bool
-
 }
 

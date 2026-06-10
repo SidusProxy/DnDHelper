@@ -17,9 +17,12 @@ struct ContentView: View {
             List {
                 ForEach(items) { item in
                     NavigationLink {
-                        Text("Item at \(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))")
+                        
+                        Text("Item at \(item.name)")
                     } label: {
-                        Text(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))
+                        Button(action: deleteItem) {
+                            Label("Add Item", systemImage: "plus")
+                        }
                     }
                 }
                 .onDelete(perform: deleteItems)
@@ -31,6 +34,11 @@ struct ContentView: View {
                         Label("Add Item", systemImage: "plus")
                     }
                 }
+                ToolbarItem {
+                    Button(action: addItem) {
+                        Label("Delete Item", systemImage: "trash")
+                    }
+                }
             }
         } detail: {
             Text("Select an item")
@@ -39,7 +47,7 @@ struct ContentView: View {
 
     private func addItem() {
         withAnimation {
-            let newItem = Item(timestamp: Date())
+            let newItem = Item(name: "test", quantityNumerical: 0, quantityWeight: "1", itemDescription: "", link: "", type: .artefact, equippedBy: [], equipmentType: .armor)
             modelContext.insert(newItem)
         }
     }
@@ -49,6 +57,11 @@ struct ContentView: View {
             for index in offsets {
                 modelContext.delete(items[index])
             }
+        }
+    }
+    private func deleteItem() {
+        withAnimation {
+            
         }
     }
 }

@@ -13,6 +13,7 @@ struct DnDHelperApp: App {
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
             Item.self,
+            Character.self
         ])
         let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
 
@@ -22,10 +23,28 @@ struct DnDHelperApp: App {
             fatalError("Could not create ModelContainer: \(error)")
         }
     }()
+    @StateObject var settings = Settings()
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            MainView()
+                .environmentObject(settings)
+#if os(iOS)
+                .statusBar(hidden: true)
+#endif
+                .preferredColorScheme(.light)
+#if os(macOS)
+                .onAppear{
+                    DispatchQueue.main.async{
+                        
+                        NSApplication.shared.windows.last?.toggleFullScreen(true)
+                        NSApplication.shared.windows.last?.standardWindowButton(.zoomButton)?.isEnabled = false
+                        
+                    }
+                    
+                }
+#endif
+            
         }
         .modelContainer(sharedModelContainer)
     }
